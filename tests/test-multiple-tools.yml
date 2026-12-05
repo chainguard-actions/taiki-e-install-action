@@ -1,0 +1,27 @@
+name: Test multiple tools (comma and whitespace separated)
+on:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - id: action
+        uses: .
+        with:
+          tool: just@1.39, jaq
+      - name: Assert both tools installed
+        run: |
+          for t in just jaq; do
+            if ! command -v "$t" >/dev/null 2>&1; then
+              echo "FAIL: $t not found on PATH"
+              exit 1
+            fi
+            echo "$t: $("$t" --version)"
+          done
+          out="$(just --version)"
+          if [ "$out" != "just 1.39.0" ]; then
+            echo "FAIL: expected 'just 1.39.0' (1.39 resolves to 1.39.0), got '$out'"
+            exit 1
+          fi
+          echo "PASS"
