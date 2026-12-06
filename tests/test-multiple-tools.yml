@@ -1,0 +1,21 @@
+name: Test installing multiple comma/whitespace separated tools
+on:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - id: action
+        uses: .
+        with:
+          tool: just@1.58.0, shfmt@3.15.0
+      - name: Assert both tools are installed
+        run: |
+          J="$(just --version)" || { echo "FAIL: just not runnable"; exit 1; }
+          S="$(shfmt --version)" || { echo "FAIL: shfmt not runnable"; exit 1; }
+          echo "just: $J"
+          echo "shfmt: $S"
+          case "$J" in *1.58.0*) ;; *) echo "FAIL: just version mismatch"; exit 1 ;; esac
+          case "$S" in *3.15.0*) ;; *) echo "FAIL: shfmt version mismatch"; exit 1 ;; esac
+          echo "PASS"

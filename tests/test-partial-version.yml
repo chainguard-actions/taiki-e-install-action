@@ -1,0 +1,20 @@
+name: Test partial version resolves via manifest
+on:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - id: action
+        uses: .
+        with:
+          tool: shfmt@3.15
+      - name: Assert shfmt 3.15.x installed
+        run: |
+          ACTUAL="$(shfmt --version)" || { echo "FAIL: shfmt not runnable"; exit 1; }
+          echo "actual: $ACTUAL"
+          case "$ACTUAL" in
+            *3.15.*) echo "PASS" ;;
+            *) echo "FAIL: expected 3.15.x"; exit 1 ;;
+          esac
