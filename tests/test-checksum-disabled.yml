@@ -1,0 +1,25 @@
+name: Test install with checksum disabled
+on:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - id: action
+        uses: .
+        with:
+          tool: just
+          checksum: 'false'
+      - name: Assert just installed
+        run: |
+          if ! command -v just >/dev/null; then
+            echo "FAIL: just not found on PATH"
+            exit 1
+          fi
+          VERSION="$(just --version)"
+          echo "actual: $VERSION"
+          case "$VERSION" in
+            just*) echo "PASS" ;;
+            *) echo "FAIL: unexpected version output"; exit 1 ;;
+          esac
