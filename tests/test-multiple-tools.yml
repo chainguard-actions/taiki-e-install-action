@@ -1,0 +1,28 @@
+name: Test multiple tools (comma and whitespace separated)
+on:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - id: action
+        uses: .
+        with:
+          tool: just, jaq
+      - name: Assert both tools are installed
+        run: |
+          for t in just jaq; do
+            if ! command -v "$t" >/dev/null; then
+              echo "FAIL: $t not found on PATH"
+              exit 1
+            fi
+            echo "$t: $("$t" --version)"
+          done
+          res="$(echo '{"a":42}' | jaq -r '.a')"
+          echo "jaq result: $res"
+          if [ "$res" != "42" ]; then
+            echo "FAIL: jaq did not produce expected output"
+            exit 1
+          fi
+          echo "PASS"
