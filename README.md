@@ -123,6 +123,7 @@ Hardened by [Chainguard](https://www.chainguard.dev) from the upstream action at
 | v2.90.9 | [`v2.90.9`](https://github.com/chainguard-actions/taiki-e-install-action/tree/v2.90.9) | [`18101ca`](https://github.com/taiki-e/install-action/commit/18101caa61cb89118e2ee749786f33c6d1f8a8cb) | [`HARDENING.md`](https://github.com/chainguard-actions/taiki-e-install-action/blob/v2.90.9/HARDENING.md) |
 | v2.91.0 | [`v2.91.0`](https://github.com/chainguard-actions/taiki-e-install-action/tree/v2.91.0) | [`6b1983e`](https://github.com/taiki-e/install-action/commit/6b1983e84476c97f6b18dcdbcd440e2c7b9cb579) | [`HARDENING.md`](https://github.com/chainguard-actions/taiki-e-install-action/blob/v2.91.0/HARDENING.md) |
 | v2.91.1 | [`v2.91.1`](https://github.com/chainguard-actions/taiki-e-install-action/tree/v2.91.1) | [`062d828`](https://github.com/taiki-e/install-action/commit/062d82859d20a0f57c83c675991076a8024f2d02) | [`HARDENING.md`](https://github.com/chainguard-actions/taiki-e-install-action/blob/v2.91.1/HARDENING.md) |
+| v2.91.2 | [`v2.91.2`](https://github.com/chainguard-actions/taiki-e-install-action/tree/v2.91.2) | [`796b71f`](https://github.com/taiki-e/install-action/commit/796b71f44efba433c90f3fb578eeb2fc2e0c364c) | [`HARDENING.md`](https://github.com/chainguard-actions/taiki-e-install-action/blob/v2.91.2/HARDENING.md) |
 
 ## Privacy
 
