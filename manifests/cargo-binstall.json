@@ -1,0 +1,59 @@
+{
+  "rust_crate": "cargo-binstall",
+  "template": {
+    "x86_64_linux_musl": {
+      "url": "https://github.com/cargo-bins/cargo-binstall/releases/download/v${version}/cargo-binstall-x86_64-unknown-linux-musl.tgz"
+    },
+    "x86_64_macos": {
+      "url": "https://github.com/cargo-bins/cargo-binstall/releases/download/v${version}/cargo-binstall-x86_64-apple-darwin.zip"
+    },
+    "x86_64_windows": {
+      "url": "https://github.com/cargo-bins/cargo-binstall/releases/download/v${version}/cargo-binstall-x86_64-pc-windows-msvc.zip"
+    },
+    "aarch64_linux_musl": {
+      "url": "https://github.com/cargo-bins/cargo-binstall/releases/download/v${version}/cargo-binstall-aarch64-unknown-linux-musl.tgz"
+    },
+    "aarch64_macos": {
+      "url": "https://github.com/cargo-bins/cargo-binstall/releases/download/v${version}/cargo-binstall-aarch64-apple-darwin.zip"
+    },
+    "aarch64_windows": {
+      "url": "https://github.com/cargo-bins/cargo-binstall/releases/download/v${version}/cargo-binstall-aarch64-pc-windows-msvc.zip"
+    },
+    "riscv64_linux_musl": {
+      "url": "https://github.com/cargo-bins/cargo-binstall/releases/download/v${version}/cargo-binstall-riscv64gc-unknown-linux-musl.tgz"
+    }
+  },
+  "latest": {
+    "version": "1.31.0"
+  },
+  "1.31.0": {
+    "x86_64_linux_musl": {
+      "etag": "0x8DF5EBFC4A04F26",
+      "hash": "de50c507b1af1c336d4d2f509af572a432a635d5555168d9990648a537ad4e1a"
+    },
+    "x86_64_macos": {
+      "etag": "0x8DF5EBFC1FA57AC",
+      "hash": "77012bc83ef535d485dc505f1f944aedd08773377fb1ff228c3a5658aae5154c"
+    },
+    "x86_64_windows": {
+      "etag": "0x8DF5EBFC28B573A",
+      "hash": "bcda6107df07f74dd6bcf9163aedff2368e68dcbbe16c19af7df4b677ec8864d"
+    },
+    "aarch64_linux_musl": {
+      "etag": "0x8DF5EBFBDC9AD1B",
+      "hash": "73c7779ddadec62e9186622613e2ac6c3afa5501b7dfbbefe06c095e053a54b9"
+    },
+    "aarch64_macos": {
+      "etag": "0x8DF5EBFBAAE39B0",
+      "hash": "9dad838c85cd01419f0d8ad91c79a420f3e3d64ddaddd9fbed4187086540e6ea"
+    },
+    "aarch64_windows": {
+      "etag": "0x8DF5EBFBBA7E8ED",
+      "hash": "b7bbd446f89d5e574cfdaa230c0ad7bf1bb891c63c95974abed8cf92815d5f27"
+    },
+    "riscv64_linux_musl": {
+      "etag": "0x8DF5EBFC0DE3115",
+      "hash": "224686ed5dc9740b05531d5ab9462ea5b2338ac9be54fab43392b817f3f198d6"
+    }
+  }
+}
